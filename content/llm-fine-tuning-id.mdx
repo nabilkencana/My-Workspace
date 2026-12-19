@@ -1,0 +1,46 @@
+---
+title: "Fine-Tuning & Menjalankan LLM Lokal dengan Ollama dan LoRA"
+publishedAt: "2026-01-30"
+updatedAt: "2026-01-30"
+author: "Nabil Kencana"
+summary: "Panduan praktis menguji, menjalankan, dan melakukan fine-tuning model bahasa terbuka secara lokal menggunakan Ollama dan teknik LoRA."
+image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "id"
+topics: ["LLM", "Python", "Ollama", "LoRA"]
+---
+
+## Mengapa Fine-Tuning Secara Lokal?
+
+Rilis model terbuka seperti Llama 3 dan Mistral memperluas akses ke LLM. Namun model dasar bersifat umum. Agar akurat pada tugas spesifik seperti membuat kueri SQL untuk skema tertentu atau menjawab pertanyaan dukungan pelanggan, diperlukan **Fine-Tuning**.
+
+Menjalankannya secara lokal atau di cloud privat menjaga **privasi data** sehingga dokumen sensitif seperti kontrak hukum maupun catatan medis tidak perlu dikirim ke API pihak ketiga.
+
+![LLM Fine-Tuning](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop)
+
+## Mengenal LoRA & QLoRA
+
+Full fine-tuning memperbarui seluruh 7 miliar lebih parameter model sehingga menuntut VRAM GPU sangat besar. **Low-Rank Adaptation (LoRA)** membekukan bobot model awal dan menyisipkan matriks dekomposisi terlatih ke setiap lapisan Transformer.
+
+**QLoRA** menambahkan kuantisasi 4-bit pada model dasar agar fine-tuning bisa dijalankan dengan memori jauh lebih hemat.
+
+## Stack: Ollama + Unsloth
+
+Untuk inferensi lokal, **Ollama** memudahkan menjalankan model berformat GGUF. Untuk pelatihan, **Unsloth** membantu mempercepat proses sekaligus menekan penggunaan memori.
+
+```python
+from unsloth import FastLanguageModel
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="unsloth/llama-3-8b-bnb-4bit",
+    max_seq_length=2048,
+    load_in_4bit=True,
+)
+
+# ... Training loop ...
+
+model.save_pretrained_gguf("model_name", tokenizer, quantization_method="q4_k_m")
+```
+
+> "Fine-tuning menjembatani mesin penalaran umum menjadi sistem spesialis sesuai kebutuhan."
+>
+> Nabil Kencana, Fullstack Developer

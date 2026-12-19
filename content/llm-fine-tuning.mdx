@@ -1,0 +1,46 @@
+---
+title: "Fine-Tuning & Running LLMs Locally with Ollama and LoRA"
+publishedAt: "2026-01-30"
+updatedAt: "2026-01-30"
+author: "Nabil Kencana"
+summary: "A practical guide to testing, running, and fine-tuning open language models locally using Ollama and LoRA."
+image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "en"
+topics: ["LLM", "Python", "Ollama", "LoRA"]
+---
+
+## Why Fine-Tune Locally?
+
+The release of Llama 3 and Mistral has made open LLMs widely accessible. However, base models are generalists. To make them perform well on specific tasks, such as writing SQL queries for a custom schema or answering support tickets in a specific voice, you need **Fine-Tuning**.
+
+Running this locally or on a private cloud protects **Data Privacy**. Sending sensitive legal contracts or medical records to external APIs is often not acceptable for organizations. Local fine-tuning keeps your data inside your own perimeter.
+
+![LLM Fine-Tuning](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2000&auto=format&fit=crop)
+
+## LoRA & QLoRA Explained
+
+Full fine-tuning updates all 7 billion+ parameters of a model and requires heavy GPU VRAM. **Low-Rank Adaptation (LoRA)** freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture.
+
+**QLoRA** takes this further by quantizing the base model to 4-bit precision, letting you fine-tune a 70B parameter model on a single 48GB GPU or a 7B model on a consumer RTX 4090.
+
+## The Stack: Ollama + Unsloth
+
+For local inference, **Ollama** is a practical way to run GGUF models. For training, **Unsloth** speeds up fine-tuning and reduces memory usage compared to standard HuggingFace setups.
+
+```python
+from unsloth import FastLanguageModel
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="unsloth/llama-3-8b-bnb-4bit",
+    max_seq_length=2048,
+    load_in_4bit=True,
+)
+
+# ... Training loop ...
+
+model.save_pretrained_gguf("model_name", tokenizer, quantization_method="q4_k_m")
+```
+
+> "Fine-tuning is the bridge between a generic reasoning engine and a specialized expert system."
+>
+> Nabil Kencana, Fullstack Developer

@@ -1,0 +1,41 @@
+---
+title: "Optimasi Performa Next.js: Menuju Core Web Vitals 99+"
+publishedAt: "2026-03-15"
+updatedAt: "2026-03-15"
+author: "Nabil Kencana"
+summary: "Case study dan teknik optimasi performa Next.js, caching, dynamic imports, dan image optimization yang diterapkan pada Website Oksigen Medis 24 JAM."
+image: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "id"
+topics: ["Next.js", "React", "Performance", "Web Vitals"]
+---
+
+## Pola Rendering: SSG, SSR, & PPR
+
+Performa dimulai dari cara konten dikirim ke pengguna. Next.js menyediakan beberapa strategi rendering. **Static Site Generation (SSG)** melayani HTML statis langsung dari Edge untuk kecepatan tinggi, sedangkan konten dinamis biasanya mengandalkan Server-Side Rendering (SSR) yang bisa menambah latensi.
+
+**Partial Prerendering (PPR)** memungkinkan kerangka utama aplikasi tetap statis agar tampil instan sambil mengalirkan bagian dinamis secara paralel.
+
+![Optimasi Performa Next.js](https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=2000&auto=format&fit=crop)
+
+## Optimasi Aset (Gambar & Font)
+
+Largest Contentful Paint (LCP) sering melambat akibat gambar yang belum dioptimalkan. Komponen `<Image>` pada Next.js menangani pengubahan ukuran, lazy loading, serta format modern seperti WebP dan AVIF secara otomatis.
+
+- **Atribut Ukuran**: Selalu tentukan width dan height eksplisit atau gunakan `fill` dengan container induk untuk mencegah pergeseran tata letak (CLS).
+- **Priority**: Tandai gambar LCP (biasanya bagian hero) dengan prop `priority` agar dimuat lebih awal.
+- **Next/Font**: Meng-host font Google secara mandiri agar layout tetap stabil dan mengurangi permintaan jaringan tambahan.
+
+> "Performa bukan sekadar metrik, melainkan bagian dari pengalaman pengguna. Situs yang cepat membangun kepercayaan."
+>
+> Nabil Kencana, Fullstack Developer
+
+## Pemisahan Kode & Ukuran Bundle
+
+Waktu eksekusi JavaScript dapat menghambat main thread. Next.js memisahkan kode per rute secara otomatis, namun kita tetap bisa melangkah lebih jauh dengan `next/dynamic` untuk memuat komponen berat hanya saat dibutuhkan.
+
+```tsx
+const HeavyChart = dynamic(() => import('./HeavyChart'), {
+  ssr: false,
+  loading: () => <p>Memuat...</p>,
+});
+```

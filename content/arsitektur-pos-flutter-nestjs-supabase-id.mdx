@@ -1,0 +1,36 @@
+---
+title: "Arsitektur POS Cross-Platform dengan Flutter, NestJS & Supabase"
+publishedAt: "2026-03-20"
+updatedAt: "2026-03-20"
+author: "Nabil Kencana"
+summary: "Deep dive arsitektur aplikasi mobile POS Oksigen 24: sinkronisasi data real-time, manajemen state Flutter, dan backend modular NestJS."
+image: "/project/aplikasi_oksigen24.png"
+lang: "id"
+topics: ["Flutter", "NestJS", "Supabase", "Mobile POS"]
+---
+
+## Tantangan Logistik Medis & POS Mobile
+
+Mengelola operasional point-of-sale untuk inventaris mendesak seperti tabung oksigen medis tidak memberi ruang untuk kegagalan. Pada kondisi darurat kesehatan, jumlah stok, nomor seri tabung, dan faktur transaksi harus tersinkronisasi secara real-time antara staf gudang, kurir lapangan, dan manajemen pusat.
+
+Saat merancang **Aplikasi Oksigen 24**, tantangan rekayasa utama kami adalah menjaga responsivitas tinggi sekaligus konsistensi data yang tangguh. Flutter menghadirkan klien mobile lintas platform dengan kelancaran 60 FPS, sementara NestJS dan Supabase menjadi fondasi cloud reaktif.
+
+![Arsitektur POS Mobile](/project/aplikasi_oksigen24.png)
+
+## Sinkronisasi Real-Time & Ketahanan State
+
+Petugas lapangan sering bekerja di area dengan koneksi internet yang tidak stabil. Pendekatan REST murni dapat menyebabkan transaksi terhenti dan data hilang.
+
+- **Cache SQLite Offline-First**: Transaksi dan pembaruan stok disimpan secara lokal terlebih dahulu sebelum dikirim ke server.
+- **Langganan Real-Time Supabase**: Level stok otomatis diperbarui di seluruh perangkat kasir aktif melalui aliran perubahan WebSocket.
+- **Pemrosesan API Idempoten**: Setiap checkout menghasilkan UUID deterministik untuk mencegah pengiriman tabung ganda saat jaringan melakukan retry.
+
+> "Dalam logistik kesehatan, keandalan perangkat lunak bukan sekadar metrik bisnis, melainkan penjaga waktu respons saat nyawa menjadi taruhannya."
+>
+> Nabil Kencana, Founder Canadev
+
+## Backend Modular dengan NestJS & Supabase
+
+NestJS memberikan batas modul yang tegas pada lapisan server dengan memisahkan controller inventaris, guard autentikasi, dan antrean transaksi. Dipadukan dengan Row-Level Security (RLS) milik Supabase, data cabang multi-tenant terisolasi sepenuhnya di level basis data.
+
+Log audit otomatis memicu webhook pada setiap perubahan status untuk mempercepat pengiriman pesanan dan pembuatan faktur WhatsApp otomatis bagi klien rumah sakit.

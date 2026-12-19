@@ -1,0 +1,34 @@
+---
+title: "Membangun Pengalaman Web 3D Interaktif dengan Three.js & Framer Motion"
+publishedAt: "2026-01-12"
+updatedAt: "2026-01-12"
+author: "Nabil Kencana"
+summary: "Eksplorasi teknik rendering 3D, particle systems, dan optimasi canvas pada web modern agar interaktif dan tetap ringan di perangkat mobile."
+image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "id"
+topics: ["Three.js", "3D Web", "WebGL", "Framer Motion"]
+---
+
+## Membawa Pengalaman Web Melampaui 2D Datar
+
+Desain web modern tidak lagi terbatas pada kotak statis. Dengan WebGL dan **Three.js**, portofolio maupun halaman produk dapat menampilkan ruang digital interaktif yang merespons saat pengunjung melakukan scroll.
+
+Menambahkan grafis 3D di browser membawa tanggung jawab teknis: jika tidak dioptimalkan, canvas 3D bisa menguras baterai ponsel dan menurunkan frame rate. Menjaga keseimbangan visual dan performa 60 FPS menjadi kunci utamanya.
+
+![Three.js 3D Web](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2000&auto=format&fit=crop)
+
+## Shader Kustom & Partikel Reaktif
+
+Alih-alih memuat mesh model GLTF berukuran besar, geometri prosedural ringan dan shader GLSL dimuat jauh lebih cepat:
+
+- **Instanced Buffers**: Merender ribuan node partikel interaktif dalam satu panggilan draw GPU.
+- **Kamera Mengikuti Scroll**: Menginterpolasi vektor kamera 3D mengikuti progres scroll halaman melalui Framer Motion dan GSAP.
+- **Interaksi Kursor**: Memanfaatkan raycasting agar bidang partikel bergerak halus mendekati titik interaksi pengguna.
+
+> "3D di web seharusnya bukan sekadar gimik berat. Dengan shader yang efisien dan pembersihan memori yang rapi, 3D menjadi bagian alami dari cerita visual."
+>
+> Nabil Kencana, Fullstack Developer
+
+## Menjaga 60 FPS di Perangkat Mobile
+
+Batasi `window.devicePixelRatio` maksimal 2, hentikan loop animasi saat canvas berada di luar viewport menggunakan Intersection Observer, serta buang geometri, material, dan tekstur ketika berpindah halaman Next.js.

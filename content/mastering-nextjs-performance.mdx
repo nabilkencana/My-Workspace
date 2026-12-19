@@ -1,0 +1,43 @@
+---
+title: "Mastering Next.js Performance: Optimizing Core Web Vitals to 99+"
+publishedAt: "2026-03-15"
+updatedAt: "2026-03-15"
+author: "Nabil Kencana"
+summary: "Case study and techniques for optimizing Next.js performance, caching, dynamic imports, and images applied to Website Oksigen Medis 24 JAM."
+image: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "en"
+topics: ["Next.js", "React", "Performance", "Web Vitals"]
+---
+
+## Rendering Patterns: SSG, SSR, & PPR
+
+Performance starts with how you deliver content. Next.js offers a spectrum of rendering strategies. **Static Site Generation (SSG)** is the gold standard for speed, serving pre-built HTML from the Edge. However, for dynamic content, we traditionally relied on Server-Side Rendering (SSR), which can introduce latency.
+
+The game changer is **Partial Prerendering (PPR)**. It allows us to keep the shell of the application static (instant load) while streaming in dynamic parts (like user data) in parallel. This hybrid model mimics the speed of static sites with the flexibility of server-rendered apps.
+
+![Next.js Performance](https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=2000&auto=format&fit=crop)
+
+## Optimizing Assets (Images & Fonts)
+
+Largest Contentful Paint (LCP) is often dragged down by unoptimized images. The standard `<img>` tag is insufficient. The Next.js `<Image>` component automatically handles resizing, lazy loading, and serving modern formats like WebP/AVIF.
+
+- **Size Attribute**: Always define explicit width/height or use `fill` with a parent container to prevent layout shifts (CLS).
+- **Priority**: Mark your LCP image (usually the hero) with the `priority` prop to preload it.
+- **Next/Font**: Self-host Google fonts automatically to eliminate layout shifts and extra internal network requests.
+
+> "Performance is not just a metric; it's a user experience feature. A fast site builds trust."
+>
+> Nabil Kencana, Fullstack Developer
+
+## Code Splitting & Bundle Size
+
+JavaScript execution time blocks the main thread. Shipping a massive single bundle is a recipe for a slow First Input Delay (FID). Next.js splits code by route automatically, but we can go further.
+
+Use `next/dynamic` to lazy load heavy components that aren't critical for the initial viewport (e.g., a modal or a complex chart below the fold).
+
+```tsx
+const HeavyChart = dynamic(() => import('./HeavyChart'), {
+  ssr: false,
+  loading: () => <p>Loading...</p>,
+});
+```

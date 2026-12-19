@@ -1,0 +1,30 @@
+---
+title: "State Management Modern di React: Zustand vs Context"
+publishedAt: "2026-02-28"
+updatedAt: "2026-02-28"
+author: "Nabil Kencana"
+summary: "Memilih pola state management yang tepat untuk skalabilitas aplikasi React modern tanpa overhead dan boilerplate berlebih."
+image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2000&auto=format&fit=crop&fm=webp"
+lang: "id"
+topics: ["React", "Zustand", "Architecture", "TypeScript"]
+---
+
+## Melampaui Kompleksitas Redux
+
+Selama bertahun-tahun, Redux menjadi pilihan utama untuk state management React. Namun banyaknya boilerplate sering membuat pengembangan terasa berat. Kini pustaka minimalis seperti **Zustand** dan **Jotai** mengutamakan pengalaman pengembang tanpa mengorbankan performa.
+
+Zustand populer karena API berbasis hook yang sederhana dan tidak mengharuskan seluruh aplikasi dibungkus dalam provider. Pembaruan state tetap terarah dan mudah dipadukan dengan middleware seperti Immer.
+
+![State Management](https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=2000&auto=format&fit=crop)
+
+## State Atomik vs. State Global
+
+Pemilihan pola bergantung pada kebutuhan arsitektur aplikasi:
+
+- **State Global (Zustand)**: Cocok untuk data bersama seperti profil pengguna atau pengaturan aplikasi yang diakses banyak komponen.
+- **State Atomik (Jotai/Recoil)**: Ideal untuk potongan state independen yang harus reaktif dan tidak saling mengikat.
+- **State Server (React Query)**: Penting untuk mengelola data hasil fetch API, caching, serta sinkronisasi otomatis.
+
+> "State management terbaik adalah yang tidak terasa mengganggu. Ia bekerja diam-diam dan hanya muncul saat diperlukan."
+>
+> Nabil Kencana, Frontend Engineer

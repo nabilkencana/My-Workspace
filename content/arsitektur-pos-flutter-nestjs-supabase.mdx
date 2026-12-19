@@ -1,0 +1,36 @@
+---
+title: "Architecting Cross-Platform POS with Flutter, NestJS & Supabase"
+publishedAt: "2026-03-20"
+updatedAt: "2026-03-20"
+author: "Nabil Kencana"
+summary: "A deep dive into the Oksigen 24 mobile POS architecture: real-time data sync, Flutter state management, and a modular NestJS backend."
+image: "/project/aplikasi_oksigen24.png"
+lang: "en"
+topics: ["Flutter", "NestJS", "Supabase", "Mobile POS"]
+---
+
+## The Challenge of Medical Supply & Mobile POS
+
+Managing point-of-sale operations for high-urgency inventory like medical oxygen cylinders demands zero room for failure. In fast-paced healthcare emergencies, inventory counts, cylinder serial IDs, and transaction invoices must sync in real-time between warehouse staff, field couriers, and central management.
+
+When architecting **Aplikasi Oksigen 24**, our primary engineering challenge was bridging high responsiveness with resilient data consistency. Flutter provided a unified cross-platform mobile client with 60 FPS fluidity, while NestJS and Supabase delivered a reactive, enterprise-grade cloud backbone.
+
+![Mobile POS Architecture](/project/aplikasi_oksigen24.png)
+
+## Real-Time Sync & State Resilience
+
+Field personnel frequently operate in environments with intermittent internet connectivity. A pure REST approach causes stalled checkouts and lost transaction records.
+
+- **Offline-First SQLite Cache**: Transactions and inventory updates are cached locally first before dispatching over the wire.
+- **Supabase Real-Time Subscriptions**: Stock levels auto-refresh instantly across all active cashier devices via WebSocket change streams.
+- **Idempotent API Processing**: Every checkout generates a deterministic UUID preventing duplicate cylinder dispatches during network retries.
+
+> "In healthcare logistics, software reliability isn't just a business metric, it directly safeguards rapid response times when lives are on the line."
+>
+> Nabil Kencana, Founder of Canadev
+
+## Modular Backend with NestJS & Supabase
+
+NestJS gives our server layer strict modular boundaries, separating inventory controllers, authentication guards, and transaction queues. Combined with Supabase's Row-Level Security (RLS), multi-tenant branch data is completely isolated at the database level.
+
+Automated audit logs trigger webhooks on every state change, enabling instant delivery dispatching and automated WhatsApp invoice generation for corporate hospital clients.
